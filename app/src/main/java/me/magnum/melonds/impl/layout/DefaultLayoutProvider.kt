@@ -68,7 +68,8 @@ class DefaultLayoutProvider(
                 mainLayout to buildSingleScreenLayout(secondaryDisplay.width, secondaryDisplay.height, LayoutComponent.TOP_SCREEN)
             }
         } else {
-            val mainScreenLayout = when (orientation) {
+            val foldLayout = FoldHandheldLayout.create(width, height, mainDisplayInsets, folds, screenUnitsConverter.pixelsToDp(width.toFloat()), screenUnitsConverter.pixelsToDp(height.toFloat()))
+            val mainScreenLayout = foldLayout ?: when (orientation) {
                 Orientation.PORTRAIT -> {
                     if (folds.any { it.orientation == Orientation.LANDSCAPE }) {
                         // Flip-phone layout
